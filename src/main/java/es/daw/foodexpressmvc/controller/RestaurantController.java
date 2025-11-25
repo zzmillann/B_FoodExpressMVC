@@ -5,10 +5,7 @@ import es.daw.foodexpressmvc.service.RestaurantsService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
 import java.util.ArrayList;
@@ -43,6 +40,7 @@ public class RestaurantController {
     public String showForm(Model model, Principal principal) {
         model.addAttribute(principal.getName());
         model.addAttribute("restaurants", new RestaurantDTO());
+        model.addAttribute("mode", "create");
         return "restaurants/restaurants-create";
     }
 
@@ -52,6 +50,37 @@ public class RestaurantController {
             RestaurantDTO saved = restaurantsService.createRestaurant(restaurantDTO);
             model.addAttribute( saved);
             return  "restaurants/create-success";
+
+    }
+
+    @PostMapping("/delete/{id}")
+    public String deleteRestaurant(@PathVariable("id") int id, Model model ) {
+
+        restaurantsService.delete(id);
+        return "redirect:/restaurants";
+    }
+
+    @GetMapping("/update/{id}")
+    public String updateRestaurant(@PathVariable("id") int id, Model model) {
+
+        model.addAttribute("mode", "update");
+
+
+        //forma 1  cojo con los getAllrestaurants y filtro
+        // forma 2 con webclient
+
+
+
+        model.addAttribute("restaurant",);
+        return "restaurants/restaurant-form";
+
+    }
+
+    @PostMapping("/update/{id}")
+    public String update(@PathVariable Long id, @ModelAttribute("restaurant") RestaurantDTO restaurantDTO) {
+
+        restaurantsService.update(id, restaurantDTO);
+        return "redirect:/restaurants";
 
     }
 

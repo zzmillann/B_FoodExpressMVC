@@ -61,6 +61,8 @@ public class SecurityConfig {
                 )
                 .logout( logout -> logout
                         .logoutUrl("/logout")
+                        .invalidateHttpSession(true) // como que borra la sesion
+                        .deleteCookies("JSESSIONID") // esto elimina la cookie
                         .logoutSuccessUrl("/")
                         .permitAll()
                 )
